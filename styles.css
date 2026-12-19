@@ -116,14 +116,18 @@ img, svg { display: block; }
   .nav { display: none; }
   .anruf { margin-left: auto; }
   .logo img { width: 92px; }
-  .wand { min-height: 0; }
-  .wand-text { padding-top: 1.75rem; }
-  .knoepfe .btn { padding: .6rem .9rem; }
-  .wand h1 { font-size: clamp(2.8rem, 14vw, 5.5rem); }
-  .zimmer { height: 210px; margin-top: 2.5rem; }
-  .faecher { position: relative; left: auto; bottom: auto; border-radius: 0; box-shadow: none; padding: .9rem var(--rand) 1.2rem; }
+  /* Hero fuellt genau den sichtbaren Bildschirm unter dem Kopf (69px), die Zeichnung nimmt den Rest */
+  .wand { min-height: calc(100vh - 69px); min-height: calc(100svh - 69px); }
+  .wand-text { padding-top: clamp(1rem, 3.4svh, 1.75rem); }
+  .wand-text p { margin-top: clamp(.6rem, 2svh, 1.25rem); line-height: 1.45; }
+  .knoepfe { flex-wrap: nowrap; gap: .6rem; margin-top: clamp(.8rem, 2.6svh, 1.6rem); }
+  .knoepfe .btn { padding: .5rem clamp(.6rem, 3vw, .9rem); min-height: 48px; font-size: clamp(.9rem, 4.1vw, 1.0625rem); white-space: nowrap; }
+  .wand h1 { font-size: clamp(2.3rem, min(14vw, 8.4svh), 5.5rem); }
+  .zimmer { position: relative; flex: 1 1 100px; height: auto; min-height: 100px; margin-top: 1rem; }
+  .zimmer svg { position: absolute; inset: 0; }
+  .faecher { position: relative; left: auto; bottom: auto; border-radius: 0; box-shadow: none; padding: .7rem var(--rand) .9rem; }
   .toene { justify-content: space-between; }
-  .toene button { flex: 1; width: auto; height: 54px; }
+  .toene button { flex: 1; width: auto; height: 48px; }
   .kopfzeile, .arb { grid-template-columns: 1fr; }
   .streifen { flex-direction: column; height: auto; }
   .streifen article { flex: none; height: 76px; transition: height .6s var(--weich); }
@@ -132,6 +136,14 @@ img, svg { display: block; }
   .streifen button, .streifen .offen button { align-items: flex-start; justify-content: flex-start; writing-mode: horizontal-tb; transform: none; text-align: left; padding: 1.2rem var(--rand); font-size: 2rem; }
   .streifen .inhalt { left: var(--rand); right: var(--rand); width: auto; top: 4.5rem; }
   .ablauf li { grid-template-columns: 1fr; gap: .6rem; }
+}
+
+/* Sehr kleine Handys */
+@media (max-width: 500px) and (max-height: 620px) {
+  .wand h1 { font-size: clamp(2.2rem, min(11.5vw, 7.4svh), 3rem); }
+  .wand-text p { font-size: 1rem; line-height: 1.4; }
+  .zimmer { flex-basis: 76px; min-height: 76px; margin-top: .75rem; }
+  .knoepfe .btn, .toene button { min-height: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
