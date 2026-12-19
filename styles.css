@@ -74,7 +74,10 @@ img, svg { display: block; }
 .streifen .offen button { align-items: flex-start; justify-content: flex-start; writing-mode: horizontal-tb; transform: none; text-align: left; font-size: clamp(2.4rem, 4.6vw, 4.25rem); cursor: default; }
 .streifen .inhalt { position: absolute; left: 1.5rem; top: clamp(5.4rem, 8vw, 7rem); width: min(26rem, 40vw); visibility: hidden; opacity: 0; font-size: 1.15rem; font-weight: 500; transition: opacity .2s; }
 .streifen .offen .inhalt { visibility: visible; opacity: 1; transition: opacity .5s .25s; }
-.muster { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 15rem); object-fit: cover; opacity: 0; transform: translateY(20%); transition: opacity .4s, transform .7s var(--weich); }
+.muster { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 15rem); overflow: hidden; opacity: 0; transform: translateY(20%); transition: opacity .4s, transform .7s var(--weich); }
+/* Die Vorlagen haben runde, dunkle Raender: vergroessern und abschneiden */
+.muster img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); }
+article:nth-child(4) .muster img, article:nth-child(6) .muster img { object-position: 50% 20%; }
 .offen .muster { opacity: 1; transform: none; }
 
 /* Arbeiten */
@@ -127,8 +130,8 @@ img, svg { display: block; }
   .kopfzeile, .arb { grid-template-columns: 1fr; }
   .streifen { flex-direction: column; height: auto; }
   .streifen article { flex: none; height: 76px; transition: height .6s var(--weich); }
-  .streifen article.offen { height: 430px; }
-  .muster { height: calc(100% - 11.75rem); }
+  .streifen article.offen { height: 460px; }
+  .muster { height: calc(100% - 13.25rem); }
   .streifen button, .streifen .offen button { align-items: flex-start; justify-content: flex-start; writing-mode: horizontal-tb; transform: none; text-align: left; padding: 1.2rem var(--rand); font-size: 2rem; }
   .streifen .inhalt { left: var(--rand); right: var(--rand); width: auto; top: 4.5rem; }
   .ablauf li { grid-template-columns: 1fr; gap: .6rem; }
