@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#34502D">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -30,7 +30,18 @@
 <section class="wand" id="top" data-ton="hell">
   <div class="bahnen" aria-hidden="true"></div>
   <div class="rolle" aria-hidden="true">
-    <svg viewBox="0 0 200 190" preserveAspectRatio="none"><rect class="walze" x="6" y="4" width="188" height="46" rx="10"/><rect x="0" y="12" width="10" height="30" rx="4" fill="#26331f"/><rect x="190" y="12" width="10" height="30" rx="4" fill="#26331f"/></svg>
+    <svg viewBox="0 0 200 300">
+      <defs>
+        <linearGradient id="walzenlicht" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+        <pattern id="flor" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M3 4h9M20 9h8M8 15h7M27 18h6" stroke="#000" stroke-opacity=".2" stroke-width="2.5" stroke-linecap="round"/></pattern>
+      </defs>
+      <path d="M186 32h7q5 0 5 6v48q0 8-8 8h-82q-8 0-8 8v60" fill="none" stroke="#f7faf3" stroke-width="13" stroke-linejoin="round"/>
+      <path d="M186 32h7q5 0 5 6v48q0 8-8 8h-82q-8 0-8 8v60" fill="none" stroke="#59645a" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M88 152h24l5 22-4 100q-1 16-13 16t-13-16l-4-100Z" fill="#e0a526" stroke="#14210f" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M92 196h16M92 210h16M92 224h16" stroke="#14210f" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <rect x="3" y="14" width="184" height="36" rx="6" fill="#26331f"/>
+      <rect class="walze" x="10" y="3" width="170" height="58" rx="13"/><rect x="10" y="3" width="170" height="58" rx="13" fill="url(#flor)"/><rect x="10" y="3" width="170" height="58" rx="13" fill="url(#walzenlicht)" stroke="#14210f" stroke-opacity=".55" stroke-width="3"/>
+    </svg>
   </div>
 
   <div class="wand-text">
@@ -173,6 +184,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

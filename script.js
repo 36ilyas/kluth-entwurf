@@ -39,7 +39,8 @@
 
     const n = innerWidth < 860 ? 4 : 7;
     const b = wand.clientWidth / n, h = wand.clientHeight;
-    const rh = Math.min(b * 0.34, 64);
+    const mitte = b * 0.16, hoch = b * 1.5; /* Mitte der Walze und ganze Rolle, aus dem SVG 200 x 300 */
+    const flor = rolle.querySelector("#flor");
     const streifen = Array.from({ length: n }, (_, i) => {
       const s = document.createElement("i");
       s.style.background = farbe;
@@ -48,21 +49,24 @@
     });
     bahnen.replaceChildren(...streifen);
     rolle.style.width = b + "px";
-    rolle.style.height = rh * 3.8 + "px";
+    rolle.style.height = hoch + "px";
     rolle.querySelector(".walze").style.fill = farbe;
     rolle.style.opacity = 1;
     fertig = ende;
 
-    const dauer = 1500;
+    const dauer = 2100, quer = 0.14; /* quer: Anteil je Bahn fuer den Wechsel zur naechsten */
     let start = null, gewechselt = false;
     const bild = (t) => {
       start ??= t;
       const p = Math.min((t - start) / dauer, 1);
       const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
-      const pos = e * n, i = Math.min(Math.floor(pos), n - 1), f = pos - i;
-      streifen.forEach((s, k) => { s.style.transform = `scaleY(${k < i ? 1 : k > i ? 0 : Math.min(f, 1)})`; });
-      const y = (i % 2 ? 1 - f : f) * h - rh / 2;
-      rolle.style.transform = `translate(${i * b}px, ${y}px)`;
+      const pos = e * n, i = Math.min(Math.floor(pos), n - 1), g = pos - i;
+      const f = Math.min(g / (1 - quer), 1), w = Math.max(0, (g - 1 + quer) / quer);
+      streifen.forEach((s, k) => { s.style.transform = `scaleY(${k < i ? 1 : k > i ? 0 : f})`; });
+      const letzte = i === n - 1, hin = i % 2 ? -1 : 1;
+      const y = (i % 2 ? 1 - f : f) * h - mitte + (letzte ? w * hin * hoch : 0);
+      rolle.style.transform = `translate(${(i + (letzte ? 0 : w)) * b}px, ${y}px)`;
+      flor.setAttribute("patternTransform", `translate(0 ${(-y * 0.6) % 20})`);
       if (!gewechselt && p > 0.18) { gewechselt = true; setzeTon(ton); }
       if (p < 1) lauf = requestAnimationFrame(bild); else ende();
     };
