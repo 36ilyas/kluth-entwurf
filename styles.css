@@ -22,8 +22,6 @@ img, svg { display: block; }
 .skip { position: absolute; left: -999px; top: 0; z-index: 30; background: #fff; padding: .75rem 1rem; }
 .skip:focus { left: 0; }
 
-.demo { background: var(--tinte); color: #e8eee3; font-size: .875rem; line-height: 1.4; text-align: center; padding: .5rem 1rem; }
-
 /* Kopf */
 .kopf { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2rem; padding: .5rem var(--rand); background: #fff; border-bottom: 1px solid #dfe4da; }
 .logo img { width: 106px; height: auto; }
@@ -39,7 +37,7 @@ img, svg { display: block; }
 .btn:hover { transform: translateY(-2px); }
 
 /* Hero: die Wand */
-.wand { --farbe: #5CB4E3; --schrift: var(--tinte); --gegen: #fff; position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 7rem); display: flex; flex-direction: column; background: var(--farbe); color: var(--schrift); transition: color .3s; }
+.wand { --farbe: #5CB4E3; --schrift: var(--tinte); --gegen: #fff; position: relative; isolation: isolate; overflow: hidden; min-height: calc(100dvh - 4.75rem); display: flex; flex-direction: column; background: var(--farbe); color: var(--schrift); transition: color .3s; }
 .bahnen { position: absolute; inset: 0; z-index: -3; display: flex; }
 .bahnen i { flex: 1; margin-right: -1px; transform: scaleY(0); will-change: transform; }
 .wand::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(100deg, rgba(255,255,255,.2), transparent 42%, rgba(0,0,0,.08)); }
@@ -65,7 +63,7 @@ img, svg { display: block; }
 .leistungen { padding-top: clamp(4rem, 9vw, 8rem); }
 .kopfzeile { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 2rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .kopfzeile p { font-size: 1.2rem; max-width: 24rem; }
-.streifen { display: flex; height: clamp(460px, 66vh, 620px); }
+.streifen { display: flex; --h: clamp(590px, 16.5rem + 35vw, 780px); height: var(--h); }
 .streifen article { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--f); color: var(--t); transition: flex-grow .7s var(--weich); }
 .streifen article.offen { flex-grow: 5; }
 .streifen h3 { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
@@ -74,10 +72,9 @@ img, svg { display: block; }
 .streifen .offen button { align-items: flex-start; justify-content: flex-start; writing-mode: horizontal-tb; transform: none; text-align: left; font-size: clamp(2.4rem, 4.6vw, 4.25rem); cursor: default; }
 .streifen .inhalt { position: absolute; left: 1.5rem; top: clamp(5.4rem, 8vw, 7rem); width: min(26rem, 40vw); visibility: hidden; opacity: 0; font-size: 1.15rem; font-weight: 500; transition: opacity .2s; }
 .streifen .offen .inhalt { visibility: visible; opacity: 1; transition: opacity .5s .25s; }
-.muster { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(100% - 15rem); overflow: hidden; opacity: 0; transform: translateY(20%); transition: opacity .4s, transform .7s var(--weich); }
-/* Die Vorlagen haben runde, dunkle Raender: vergroessern und abschneiden */
-.muster img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); }
-article:nth-child(4) .muster img, article:nth-child(6) .muster img { object-position: 50% 20%; }
+.muster { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(100% - 3rem, (var(--h) - 16.5rem) * 4 / 3); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 9% / 12%; opacity: 0; transform: translateY(12%); transition: opacity .4s, transform .7s var(--weich); }
+/* Die Vorlagen haben runde, dunkle Raender: ganz leicht vergroessern, sonst bleibt das Bild ganz */
+.muster img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); }
 .offen .muster { opacity: 1; transform: none; }
 
 /* Arbeiten */
@@ -130,8 +127,8 @@ article:nth-child(4) .muster img, article:nth-child(6) .muster img { object-posi
   .kopfzeile, .arb { grid-template-columns: 1fr; }
   .streifen { flex-direction: column; height: auto; }
   .streifen article { flex: none; height: 76px; transition: height .6s var(--weich); }
-  .streifen article.offen { height: 460px; }
-  .muster { height: calc(100% - 13.25rem); }
+  .streifen article.offen { height: calc(14.75rem + min(100vw - 2 * var(--rand), 30rem) * .75); }
+  .muster { left: var(--rand); width: min(100% - 2 * var(--rand), 30rem); }
   .streifen button, .streifen .offen button { align-items: flex-start; justify-content: flex-start; writing-mode: horizontal-tb; transform: none; text-align: left; padding: 1.2rem var(--rand); font-size: 2rem; }
   .streifen .inhalt { left: var(--rand); right: var(--rand); width: auto; top: 4.5rem; }
   .ablauf li { grid-template-columns: 1fr; gap: .6rem; }
